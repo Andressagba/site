@@ -38,9 +38,7 @@
 }
 
 
-/* =========================================================
-   CORES (modo noite - automático pelo sistema)
-   ========================================================= */
+
 @media (prefers-color-scheme: dark) {
   :root {
     --page-bg: #240a37;
@@ -70,9 +68,7 @@
 }
 
 
-/* =========================================================
-   BASE
-   ========================================================= */
+
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
@@ -85,7 +81,7 @@ body {
   line-height: 1.7;
 }
 
-/* Títulos estilo Mazzy Star: itálico, minúsculo, espaçado e enevoado */
+
 h1, h2, h3 {
   font-family: var(--font-title);
   font-style: italic;
@@ -111,11 +107,7 @@ a { color: var(--heading); text-underline-offset: 3px; }
 }
 
 
-/* =========================================================
-   PAPEL DE PAREDE NOSTÁLGICO
-   ========================================================= */
 
-/* A imagem papel.jpg, levemente desfocada e com tom de foto antiga */
 body::before {
   content: "";
   position: fixed;
@@ -125,7 +117,7 @@ body::before {
   filter: var(--papel-filtro);
 }
 
-/* Granulado de filme + bordas escurecidas por cima da imagem */
+
 body::after {
   content: "";
   position: fixed;
@@ -137,7 +129,7 @@ body::after {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E");
 }
 
-/* Camada dos brilhos do fundo (fica entre o papel de parede e o site) */
+
 #brilhos-fundo {
   position: fixed;
   inset: 0;
@@ -146,7 +138,7 @@ body::after {
   overflow: hidden;
 }
 
-/* Poeira de brilho: pontinhos que piscam como GIF antigo */
+
 #brilhos-fundo::before,
 #brilhos-fundo::after {
   content: "";
@@ -173,9 +165,7 @@ body::after {
 }
 
 
-/* =========================================================
-   MOLDURA DA PÁGINA
-   ========================================================= */
+
 .page {
   position: relative;
   z-index: 1;
@@ -189,9 +179,7 @@ body::after {
 }
 
 
-/* =========================================================
-   FAIXA DO TOPO
-   ========================================================= */
+
 .top-strip {
   display: flex;
   flex-wrap: wrap;
@@ -236,9 +224,7 @@ body::after {
 .mini-bar a:hover { text-decoration: underline; }
 
 
-/* =========================================================
-   APRESENTAÇÃO
-   ========================================================= */
+
 main { padding: 1.5rem; }
 
 .room {
@@ -253,7 +239,6 @@ main { padding: 1.5rem; }
   box-shadow: inset 0 -2.5rem 0 var(--floor);
 }
 
-/* Título com PURPURINA dentro das letras, igual glitter do Orkut */
 #titulo-hero {
   white-space: nowrap;
   font-size: clamp(1.9rem, 3.6vw, 3rem);
@@ -279,7 +264,7 @@ main { padding: 1.5rem; }
 .lead { font-size: 1.3rem; color: var(--muted); }
 .lead p { margin: 0 0 8px; }
 
-/* Subtítulos "sobre mim" e "curiosidades" */
+
 .subtitulo {
   font-size: 2rem;
   color: var(--wine);
@@ -289,7 +274,6 @@ main { padding: 1.5rem; }
   text-shadow: 0 0 10px var(--haze-1);
 }
 
-/* Lista de curiosidades com coração */
 .curiosidades {
   list-style: none;
   padding: 0;
@@ -310,9 +294,7 @@ main { padding: 1.5rem; }
 }
 
 
-/* =========================================================
-   FOTO E RESUMO
-   ========================================================= */
+
 .foto-moldura {
   margin: 0 0 1rem;
   padding: 0.75rem;
@@ -346,15 +328,13 @@ main { padding: 1.5rem; }
 .ficha dd:last-child { margin-bottom: 0; }
 
 
-/* =========================================================
-   ESTRELAS DO ORKUT (criadas pelo brilhos.js)
-   ========================================================= */
+
 .brilho {
   position: relative;
   display: inline-block;
 }
 
-/* Miolo brilhante + halo */
+
 .estrela {
   position: absolute;
   pointer-events: none;
@@ -371,7 +351,6 @@ main { padding: 1.5rem; }
   z-index: 2;
 }
 
-/* Os dois raios da estrela de quatro pontas */
 .estrela::before,
 .estrela::after {
   content: "";
@@ -395,7 +374,7 @@ main { padding: 1.5rem; }
   background: linear-gradient(180deg, transparent, #ffffff 35%, #ffffff 65%, transparent);
 }
 
-/* Estrelas do fundo: um pouco mais suaves e lilases */
+
 .estrela-fundo::before,
 .estrela-fundo::after {
   box-shadow: 0 0 6px #ffffff, 0 0 16px #e3c6ff;
@@ -409,9 +388,7 @@ main { padding: 1.5rem; }
 }
 
 
-/* =========================================================
-   PROJETOS
-   ========================================================= */
+
 .section { padding-block: 1.75rem; }
 
 .section > h2 {
@@ -459,9 +436,6 @@ main { padding: 1.5rem; }
 }
 
 
-/* =========================================================
-   RODAPÉ
-   ========================================================= */
 .site-footer {
   padding: 1rem 1.25rem;
   background: var(--panel-2);
@@ -472,10 +446,6 @@ main { padding: 1.5rem; }
 
 .footer-inner p { margin: 0; }
 
-
-/* =========================================================
-   CELULAR E TELAS PEQUENAS
-   ========================================================= */
 @media (max-width: 760px) {
   .room { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.25rem 1.25rem 4rem; }
   .foto-moldura { max-width: 16rem; }
@@ -484,20 +454,14 @@ main { padding: 1.5rem; }
 }
 
 
-/* =========================================================
-   PARA QUEM PREFERE MENOS ANIMAÇÃO
-   ========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
   #titulo-hero,
   #brilhos-fundo::before,
   #brilhos-fundo::after { animation: none; }
   .estrela { display: none; }
 }
-/* =========================================================
-   SEM MOLDURA ROXA: só brilho
-   ========================================================= */
 
-/* Caixa da apresentação sem borda e sem fundo */
 .room {
   border: 0 !important;
   border-radius: 0 !important;
@@ -505,7 +469,6 @@ main { padding: 1.5rem; }
   box-shadow: none !important;
 }
 
-/* Foto sem o cartão branco, só com halo de luz */
 .foto-moldura {
   background: transparent !important;
   border: 0 !important;
@@ -529,13 +492,12 @@ main { padding: 1.5rem; }
     0 0 70px var(--haze-2) !important;
 }
 
-/* Informações sem a caixa tracejada */
 .ficha {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
 }
-/* Site inteiro sem moldura, flutuando na névoa */
+
 .page {
   border: 0 !important;
   outline: 0 !important;
@@ -543,9 +505,7 @@ main { padding: 1.5rem; }
   box-shadow: 0 0 60px var(--haze-2) !important;
   background: rgba(36, 10, 55, 0.75) !important;
 }
-/* =========================================================
-   TOPO SEM BARRA: só os botões flutuando
-   ========================================================= */
+
 .top-strip {
   background: transparent !important;
   border: 0 !important;
@@ -578,9 +538,7 @@ main { padding: 1.5rem; }
   background: rgba(255, 255, 255, 0.12);
   box-shadow: 0 0 10px #ffffff, 0 0 24px var(--haze-1);
 }
-/* =========================================================
-   RODAPÉ TRANSPARENTE
-   ========================================================= */
+
 .site-footer {
   background: transparent !important;
   border: 0 !important;
@@ -598,9 +556,7 @@ main { padding: 1.5rem; }
   text-transform: lowercase;
   text-shadow: 0 0 8px var(--haze-1), 0 0 18px var(--haze-2);
 }
-/* =========================================================
-   PROJETOS SEM CAIXA: só as tags brilhando
-   ========================================================= */
+
 .card {
   background: transparent !important;
   border: 0 !important;
@@ -624,9 +580,7 @@ main { padding: 1.5rem; }
   text-shadow: 0 0 8px var(--haze-1);
   box-shadow: 0 0 12px var(--haze-2);
 }
-/* =========================================================
-   INFORMAÇÕES COM VIBE MAZZY STAR
-   ========================================================= */
+
 .ficha dt {
   font-family: var(--font-title) !important;
   font-style: italic;
