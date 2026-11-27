@@ -1,0 +1,650 @@
+/* =========================================================
+   CORES (modo normal - lilás)
+   ========================================================= */
+:root {
+  --page-bg: #b98ee0;
+  --panel: #ffffff;
+  --panel-2: #f6efff;
+  --ink: #2e1a47;
+  --muted: #5e4a7a;
+  --hot: #a64dff;
+  --accent: #8a4fd6;
+  --heading: #6b2fb3;
+  --soft: #e6d6fa;
+  --line: #c3a3ec;
+  --wall: #efe4ff;
+  --floor: #d8f0ff;
+  --strip-1: #e9dcff;
+  --strip-2: #c9b0f5;
+  --strip-ink: #4a1f7a;
+  --minibar: #7b45c4;
+  --focus: #1565c0;
+  --radius: 14px;
+
+  /* vinho (título e subtítulos) */
+  --wine: #6d1a36;
+  --wine-1: #4a0e24;
+  --wine-2: #8c2a4a;
+
+  /* névoa sonhadora em volta dos títulos */
+  --haze-1: rgba(255, 190, 220, 0.75);
+  --haze-2: rgba(200, 150, 255, 0.55);
+
+  /* efeito de foto antiga no papel de parede */
+  --papel-filtro: blur(2px) saturate(0.85) sepia(0.2) brightness(0.97);
+
+  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Nunito", "Segoe UI", Arial, sans-serif;
+}
+
+
+/* =========================================================
+   CORES (modo noite - automático pelo sistema)
+   ========================================================= */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #240a37;
+    --panel: #341450;
+    --panel-2: #43195f;
+    --ink: #fdeaf5;
+    --muted: #e0bdd6;
+    --hot: #c77dff;
+    --accent: #c08cff;
+    --heading: #e3c6ff;
+    --soft: #55227a;
+    --line: #8e5cc4;
+    --wall: #4a1d6b;
+    --floor: #2a3f7a;
+    --strip-1: #5a2a7d;
+    --strip-2: #43195f;
+    --strip-ink: #ffffff;
+    --minibar: #5e2a8c;
+    --focus: #ffd54f;
+    --wine: #f0a6c0;
+    --wine-1: #f7c6d8;
+    --wine-2: #e889ad;
+    --haze-1: rgba(255, 150, 200, 0.6);
+    --haze-2: rgba(170, 110, 255, 0.5);
+    --papel-filtro: blur(2px) saturate(0.7) sepia(0.25) brightness(0.55);
+  }
+}
+
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+/* Títulos estilo Mazzy Star: itálico, minúsculo, espaçado e enevoado */
+h1, h2, h3 {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: lowercase;
+  letter-spacing: 0.06em;
+  color: var(--heading);
+  line-height: 1.15;
+  margin: 0 0 0.6em;
+}
+
+h1 { font-size: clamp(2.6rem, 5vw, 4rem); }
+h2 { font-size: clamp(2rem, 2vw + 1rem, 2.5rem); }
+h3 { font-size: 1.7rem; }
+
+p { margin: 0 0 1em; max-width: 62ch; }
+
+a { color: var(--heading); text-underline-offset: 3px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   PAPEL DE PAREDE NOSTÁLGICO
+   ========================================================= */
+
+/* A imagem papel.jpg, levemente desfocada e com tom de foto antiga */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20px;
+  z-index: -2;
+  background: url("papel.jpg") center / cover;
+  filter: var(--papel-filtro);
+}
+
+/* Granulado de filme + bordas escurecidas por cima da imagem */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at center, transparent 45%, rgba(60, 10, 40, 0.35) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E");
+}
+
+/* Camada dos brilhos do fundo (fica entre o papel de parede e o site) */
+#brilhos-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Poeira de brilho: pontinhos que piscam como GIF antigo */
+#brilhos-fundo::before,
+#brilhos-fundo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.95) 0 1px, transparent 2px),
+    radial-gradient(circle at 65% 70%, rgba(255, 214, 240, 0.9) 0 1.3px, transparent 2.3px),
+    radial-gradient(circle at 85% 20%, rgba(227, 198, 255, 0.9) 0 1px, transparent 2px);
+  background-size: 140px 140px, 190px 190px, 230px 230px;
+  animation: poeira 2s steps(1, end) infinite;
+}
+
+#brilhos-fundo::after {
+  background-size: 170px 170px, 210px 210px, 120px 120px;
+  background-position: 40px 60px, 90px 20px, 10px 100px;
+  animation-delay: -1s;
+}
+
+@keyframes poeira {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+
+/* =========================================================
+   MOLDURA DA PÁGINA
+   ========================================================= */
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 1.5rem, 66rem);
+  margin: 1.25rem auto;
+  background: var(--panel);
+  border: 6px solid #ffffff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18), 0 0 40px var(--haze-2);
+}
+
+
+/* =========================================================
+   FAIXA DO TOPO
+   ========================================================= */
+.top-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+  background: linear-gradient(var(--strip-1), var(--strip-2));
+  border-bottom: 3px solid var(--hot);
+}
+
+.strip-msg {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-style: italic;
+  text-transform: lowercase;
+  letter-spacing: 0.06em;
+  color: var(--strip-ink);
+  text-shadow: 0 0 10px var(--haze-1);
+}
+
+.mini-bar {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--minibar);
+  border-radius: 8px;
+  font-size: 1.05rem;
+}
+
+.mini-bar a {
+  display: block;
+  padding: 0.4rem 1.1rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.45);
+}
+.mini-bar li:first-child a { border-left: 0; }
+.mini-bar a:hover { text-decoration: underline; }
+
+
+/* =========================================================
+   APRESENTAÇÃO
+   ========================================================= */
+main { padding: 1.5rem; }
+
+.room {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem 2rem 4.5rem;
+  background: var(--wall);
+  border: 4px solid var(--line);
+  border-radius: 18px;
+  box-shadow: inset 0 -2.5rem 0 var(--floor);
+}
+
+/* Título com PURPURINA dentro das letras, igual glitter do Orkut */
+#titulo-hero {
+  white-space: nowrap;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 600;
+  color: transparent;
+  background-image:
+    radial-gradient(circle at 25% 30%, #ffffff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 70% 65%, #ffd6f0 0 1.2px, transparent 2px),
+    radial-gradient(circle at 45% 85%, #e3c6ff 0 1px, transparent 1.8px),
+    linear-gradient(90deg, var(--wine-1), var(--wine-2), var(--wine-1));
+  background-size: 7px 7px, 11px 11px, 13px 13px, 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: purpurina 0.8s steps(4) infinite;
+  filter: drop-shadow(0 0 5px var(--haze-1)) drop-shadow(0 0 16px var(--haze-2));
+}
+
+@keyframes purpurina {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to   { background-position: 7px 7px, -11px 11px, 13px -13px, 0 0; }
+}
+
+.lead { font-size: 1.3rem; color: var(--muted); }
+.lead p { margin: 0 0 8px; }
+
+/* Subtítulos "sobre mim" e "curiosidades" */
+.subtitulo {
+  font-size: 2rem;
+  color: var(--wine);
+  margin: 20px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px dashed var(--line);
+  text-shadow: 0 0 10px var(--haze-1);
+}
+
+/* Lista de curiosidades com coração */
+.curiosidades {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.curiosidades li {
+  position: relative;
+  margin-bottom: 10px;
+  padding-left: 24px;
+}
+
+.curiosidades li::before {
+  content: "♥";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+
+/* =========================================================
+   FOTO E RESUMO
+   ========================================================= */
+.foto-moldura {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  background: #ffffff;
+  border: 4px solid var(--hot);
+  border-radius: 12px;
+  transform: rotate(2deg);
+}
+
+.avatar {
+  display: block;
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  margin: 0 auto;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--hot);
+}
+
+.ficha {
+  background: var(--panel);
+  border: 3px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+.ficha h2 { font-size: 1.8rem; margin-bottom: 0.6rem; }
+.ficha dl { margin: 0; }
+.ficha dt { font-weight: 800; font-size: 1rem; color: var(--heading); }
+.ficha dd { margin: 0 0 0.6rem; font-size: 1.1rem; }
+.ficha dd:last-child { margin-bottom: 0; }
+
+
+/* =========================================================
+   ESTRELAS DO ORKUT (criadas pelo brilhos.js)
+   ========================================================= */
+.brilho {
+  position: relative;
+  display: inline-block;
+}
+
+/* Miolo brilhante + halo */
+.estrela {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    #ffffff 0 7%,
+    rgba(255, 225, 245, 0.75) 16%,
+    rgba(220, 180, 255, 0.3) 30%,
+    transparent 50%);
+  animation-name: piscar;
+  animation-duration: 1.6s;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+  z-index: 2;
+}
+
+/* Os dois raios da estrela de quatro pontas */
+.estrela::before,
+.estrela::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 3px;
+  box-shadow: 0 0 8px #ffffff, 0 0 18px #ffd6f0, 0 0 32px #d9b3ff;
+  transform: translate(-50%, -50%);
+}
+
+.estrela::before {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ffffff 35%, #ffffff 65%, transparent);
+}
+
+.estrela::after {
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #ffffff 35%, #ffffff 65%, transparent);
+}
+
+/* Estrelas do fundo: um pouco mais suaves e lilases */
+.estrela-fundo::before,
+.estrela-fundo::after {
+  box-shadow: 0 0 6px #ffffff, 0 0 16px #e3c6ff;
+}
+
+@keyframes piscar {
+  0%   { opacity: 0; transform: scale(0) rotate(0deg); }
+  40%  { opacity: 1; transform: scale(1.15) rotate(30deg); }
+  60%  { opacity: 1; transform: scale(1) rotate(45deg); }
+  100% { opacity: 0; transform: scale(0) rotate(90deg); }
+}
+
+
+/* =========================================================
+   PROJETOS
+   ========================================================= */
+.section { padding-block: 1.75rem; }
+
+.section > h2 {
+  border-bottom: 3px dotted var(--line);
+  padding-bottom: 0.3rem;
+  text-shadow: 0 0 10px var(--haze-1);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  height: 100%;
+  background: var(--panel-2);
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 5px 5px 0 var(--soft);
+}
+
+.card p { color: var(--muted); font-size: 1.1rem; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tags li {
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.1rem 0.8rem;
+  background: var(--soft);
+  color: var(--heading);
+  border-radius: 999px;
+}
+
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.site-footer {
+  padding: 1rem 1.25rem;
+  background: var(--panel-2);
+  border-top: 3px solid var(--line);
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.footer-inner p { margin: 0; }
+
+
+/* =========================================================
+   CELULAR E TELAS PEQUENAS
+   ========================================================= */
+@media (max-width: 760px) {
+  .room { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.25rem 1.25rem 4rem; }
+  .foto-moldura { max-width: 16rem; }
+  #titulo-hero { white-space: normal; }
+  main { padding: 1rem; }
+}
+
+
+/* =========================================================
+   PARA QUEM PREFERE MENOS ANIMAÇÃO
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  #titulo-hero,
+  #brilhos-fundo::before,
+  #brilhos-fundo::after { animation: none; }
+  .estrela { display: none; }
+}
+/* =========================================================
+   SEM MOLDURA ROXA: só brilho
+   ========================================================= */
+
+/* Caixa da apresentação sem borda e sem fundo */
+.room {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Foto sem o cartão branco, só com halo de luz */
+.foto-moldura {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  padding: 0 !important;
+}
+
+.foto-moldura::before,
+.foto-moldura::after {
+  content: none !important;
+}
+
+.avatar {
+  border: 0 !important;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.85),
+    0 0 18px #ffffff,
+    0 0 40px var(--haze-1),
+    0 0 70px var(--haze-2) !important;
+}
+
+/* Informações sem a caixa tracejada */
+.ficha {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+/* Site inteiro sem moldura, flutuando na névoa */
+.page {
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 60px var(--haze-2) !important;
+  background: rgba(36, 10, 55, 0.75) !important;
+}
+/* =========================================================
+   TOPO SEM BARRA: só os botões flutuando
+   ========================================================= */
+.top-strip {
+  background: transparent !important;
+  border: 0 !important;
+  justify-content: flex-end;
+  padding: 1rem 1.25rem 0;
+}
+
+.mini-bar {
+  gap: 0.6rem;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.mini-bar a {
+  padding: 0.3rem 1rem;
+  color: #ffffff;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 1.3rem;
+  text-transform: lowercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 999px;
+  text-shadow: 0 0 8px var(--haze-1);
+  box-shadow: 0 0 12px var(--haze-2);
+}
+
+.mini-bar a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 10px #ffffff, 0 0 24px var(--haze-1);
+}
+/* =========================================================
+   RODAPÉ TRANSPARENTE
+   ========================================================= */
+.site-footer {
+  background: transparent !important;
+  border: 0 !important;
+  text-align: center;
+  padding: 1.5rem 1.25rem;
+}
+
+.site-footer p {
+  margin: 0 auto;
+  color: #ffffff;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  text-shadow: 0 0 8px var(--haze-1), 0 0 18px var(--haze-2);
+}
+/* =========================================================
+   PROJETOS SEM CAIXA: só as tags brilhando
+   ========================================================= */
+.card {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  padding: 0 !important;
+}
+
+.tags li {
+  background: transparent !important;
+  color: #ffffff;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 1.2rem;
+  text-transform: lowercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 999px;
+  text-shadow: 0 0 8px var(--haze-1);
+  box-shadow: 0 0 12px var(--haze-2);
+}
+/* =========================================================
+   INFORMAÇÕES COM VIBE MAZZY STAR
+   ========================================================= */
+.ficha dt {
+  font-family: var(--font-title) !important;
+  font-style: italic;
+  font-weight: 600 !important;
+  font-size: 1.5rem !important;
+  text-transform: lowercase;
+  letter-spacing: 0.08em;
+  color: #f0a6c0 !important;
+  text-shadow: 0 0 8px var(--haze-1), 0 0 18px var(--haze-2);
+}
+
+.ficha dd {
+  font-family: var(--font-title) !important;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.4rem !important;
+  letter-spacing: 0.04em;
+  color: #fdeaf5;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+  margin: 0 0 1rem !important;
+}

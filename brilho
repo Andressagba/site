@@ -1,0 +1,54 @@
+/* =========================================================
+   BRILHOS DO ORKUT
+   Cria estrelinhas que aparecem, giram e somem.
+   ========================================================= */
+(function () {
+
+  // Se a pessoa pediu menos animação no computador, não cria estrelas
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  // Cria UMA estrela dentro de "lugar", com tamanho entre "menor" e "maior"
+  function criarEstrela(lugar, menor, maior, duracao, classeExtra) {
+    var estrela = document.createElement("span");
+    var tamanho = menor + Math.random() * (maior - menor);
+
+    estrela.className = "estrela";
+    if (classeExtra) {
+      estrela.className += " " + classeExtra;
+    }
+
+    estrela.style.width = tamanho + "px";
+    estrela.style.height = tamanho + "px";
+    estrela.style.marginLeft = -tamanho / 2 + "px";
+    estrela.style.marginTop = -tamanho / 2 + "px";
+    estrela.style.left = Math.random() * 100 + "%";
+    estrela.style.top = Math.random() * 100 + "%";
+    estrela.style.animationDuration = duracao + "ms";
+
+    lugar.appendChild(estrela);
+
+    // Apaga a estrela quando a animação termina
+    setTimeout(function () {
+      estrela.remove();
+    }, duracao);
+  }
+
+  // 1. Estrelas grandes em cima do nome
+  var nomes = document.querySelectorAll(".brilho");
+  nomes.forEach(function (nome) {
+    setInterval(function () {
+      criarEstrela(nome, 16, 46, 1600);
+    }, 140);
+  });
+
+  // 2. Estrelas no papel de parede
+  var fundo = document.getElementById("brilhos-fundo");
+  if (fundo) {
+    setInterval(function () {
+      criarEstrela(fundo, 10, 36, 2600, "estrela-fundo");
+    }, 200);
+  }
+
+})();
